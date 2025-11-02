@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'Splashscreen/splashscreen.dart';
+import 'splashscreen/splashscreen.dart';
 
 void main() {
   runApp(const MyApp());
