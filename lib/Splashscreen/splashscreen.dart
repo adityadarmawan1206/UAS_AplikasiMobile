@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'splashscreen2.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
@@ -6,19 +7,18 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color.fromRGBO(255, 255, 255, 1),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Lingkaran dengan gambar kucing di dalamnya
             Container(
               width: 250,
               height: 250,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 color: Colors.amber,
-                image: const DecorationImage(
+                image: DecorationImage(
                   fit: BoxFit.cover,
                   image: NetworkImage(
                     "https://i.ibb.co.com/FbzLmmWG/elegant-black-cat-logo-11022232.png",
@@ -47,8 +47,6 @@ class SplashScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 50),
-
-            // Bullet titik berwarna
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -59,13 +57,47 @@ class SplashScreen extends StatelessWidget {
                 _buildBullet(Colors.greenAccent),
               ],
             ),
+
+            const SizedBox(height: 40),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.greenAccent[700],
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 60,
+                  vertical: 16,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(30),
+                ),
+              ),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const SplashScreen2(),
+                  ),
+                );
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text("Lanjut ke halaman berikutnya..."),
+                  ),
+                );
+              },
+              child: const Text(
+                "Selanjutnya",
+                style: TextStyle(
+                  fontSize: 18,
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 
-  // Fungsi pembuat bullet titik berwarna
   static Widget _buildBullet(Color color) {
     return Container(
       width: 16,
