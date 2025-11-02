@@ -18,6 +18,20 @@ class SplashScreen extends StatelessWidget {
                 color: Colors.amber,
               ),
             ),
+            Container(
+              height: 100,
+              width: 100,
+              decoration: const BoxDecoration(
+                color: Colors.greenAccent,
+                shape: BoxShape.circle,
+                image: DecorationImage(
+                  fit: BoxFit.cover,
+                  image: NetworkImage(
+                    "https://i.ibb.co.com/FbzLmmWG/elegant-black-cat-logo-11022232.png",
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),
