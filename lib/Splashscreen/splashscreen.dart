@@ -77,11 +77,6 @@ class SplashScreen extends StatelessWidget {
                     builder: (context) => const SplashScreen2(),
                   ),
                 );
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text("Lanjut ke halaman berikutnya..."),
-                  ),
-                );
               },
               child: const Text(
                 "Selanjutnya",

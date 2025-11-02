@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:my_app/splashscreen/login.dart';
 
 class SplashScreen3 extends StatelessWidget {
   const SplashScreen3({super.key});
@@ -72,11 +73,9 @@ class SplashScreen3 extends StatelessWidget {
                 ),
               ),
               onPressed: () {
-                // Navigator.push(context,
-                //MaterialPageRoute(builder: (context) => const SplashScreen3()));
-
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text("Menuju halaman berikutnya...")),
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const Login()),
                 );
               },
               child: const Text(
