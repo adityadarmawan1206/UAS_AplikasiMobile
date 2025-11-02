@@ -15,10 +15,10 @@ class SplashScreen extends StatelessWidget {
             Container(
               width: 250,
               height: 250,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Colors.amber,
-                image: DecorationImage(
+                image: const DecorationImage(
                   fit: BoxFit.cover,
                   image: NetworkImage(
                     "https://i.ibb.co.com/FbzLmmWG/elegant-black-cat-logo-11022232.png",
@@ -28,7 +28,7 @@ class SplashScreen extends StatelessWidget {
             ),
             const SizedBox(height: 40),
             const Text(
-              "SELAMA DATANG",
+              "SELAMAT DATANG",
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
@@ -37,16 +37,49 @@ class SplashScreen extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             const Text(
-              "Ini aplikasi tabungan kucing \n yang dapat memudahkan anda dalam bertransaksi",
+              "Ini aplikasi tabungan kucing \n"
+              "yang dapat memudahkan anda dalam bertransaksi",
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: FontWeight.bold,
                 color: Colors.green,
               ),
             ),
+            const SizedBox(height: 50),
+
+            // Bullet titik berwarna
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _buildBullet(Colors.green),
+                const SizedBox(width: 10),
+                _buildBullet(Colors.greenAccent),
+                const SizedBox(width: 10),
+                _buildBullet(Colors.greenAccent),
+              ],
+            ),
           ],
         ),
+      ),
+    );
+  }
+
+  // Fungsi pembuat bullet titik berwarna
+  static Widget _buildBullet(Color color) {
+    return Container(
+      width: 16,
+      height: 16,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: color,
+        boxShadow: [
+          BoxShadow(
+            color: color.withOpacity(0.4),
+            blurRadius: 4,
+            spreadRadius: 2,
+          ),
+        ],
       ),
     );
   }
