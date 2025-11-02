@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'splashscreen3.dart';
 
 class SplashScreen2 extends StatelessWidget {
   const SplashScreen2({super.key});
@@ -26,7 +27,6 @@ class SplashScreen2 extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 40),
-
             const Text(
               "FITUR UNGGULAN",
               style: TextStyle(
@@ -64,19 +64,19 @@ class SplashScreen2 extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.greenAccent[700],
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 60,
-                  vertical: 16,
+                  horizontal: 180,
+                  vertical: 20,
                 ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(30),
                 ),
               ),
               onPressed: () {
-                // Navigator.push(context,
-                //   MaterialPageRoute(builder: (context) => const SplashScreen3()));
-
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text("Menuju halaman berikutnya...")),
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const SplashScreen3(),
+                  ),
                 );
               },
               child: const Text(

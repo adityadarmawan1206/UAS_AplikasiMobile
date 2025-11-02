@@ -63,8 +63,8 @@ class SplashScreen extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.greenAccent[700],
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 60,
-                  vertical: 16,
+                  horizontal: 180,
+                  vertical: 20,
                 ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(30),
